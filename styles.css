@@ -1,0 +1,472 @@
+/* =========================================================
+   VARIABLES: PALETA "FICHERO DE REFUGIO"
+   Idea visual: un fichero real de refugio de animales. Cada
+   mascota se ve como una ficha de papel, con número de registro
+   y sellos de tinta para vacunas/esterilización. Por eso la
+   paleta usa tonos de papel kraft + verde pino + rojo sello.
+========================================================= */
+:root {
+  --kraft: #dcc7a0;
+  --kraft-light: #ede0c4;
+  --kraft-dark: #c2a876;
+  --paper: #fbf6ea;
+  --ink: #2e2a22;
+  --ink-light: #6b6250;
+  --pine: #33513e;
+  --pine-dark: #223829;
+  --stamp: #a83a2c;
+  --stamp-dark: #8a2e22;
+  --sombra: 0 8px 20px rgba(46, 42, 34, 0.15);
+  --display: Georgia, Cambria, 'Times New Roman', serif; /* títulos */
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; /* texto normal */
+  --mono: 'Courier New', Courier, monospace; /* números de ficha, detalles tipo "máquina de escribir" */
+}
+
+/* =========================================================
+   RESET BÁSICO Y UTILIDADES
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background-color: var(--kraft);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Se agrega con JS cuando el modal está abierto, para que el
+   fondo de la página no se pueda desplazar mientras tanto */
+body.sin-scroll { overflow: hidden; }
+
+/* Foco visible para quienes navegan con teclado (accesibilidad) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   BOTONES REUTILIZABLES
+========================================================= */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.btn-primary { background-color: var(--stamp); color: var(--paper); }
+.btn-primary:hover { background-color: var(--stamp-dark); }
+
+.btn-secundario {
+  background-color: var(--pine);
+  color: var(--paper);
+  width: 100%;
+  padding: 10px 18px;
+}
+.btn-secundario:hover { background-color: var(--pine-dark); }
+
+.btn-full { width: 100%; }
+
+/* =========================================================
+   ENCABEZADO, NAVEGACIÓN Y HERO
+========================================================= */
+.header {
+  background-color: var(--pine);
+  color: var(--paper);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { font-weight: 500; }
+.nav-links a:hover { opacity: 0.8; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 3px;
+  background-color: var(--paper);
+  border-radius: 2px;
+}
+
+.hero { text-align: center; padding: 50px 24px 90px; }
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.hero h1 { font-family: var(--display); font-size: 2.5rem; margin-bottom: 16px; }
+
+.hero p {
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin: 0 auto 30px;
+  opacity: 0.92;
+}
+
+/* =========================================================
+   ESTADÍSTICAS (barra flotante sobre el hero)
+========================================================= */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: -46px;
+  background-color: var(--paper);
+  padding: 26px 40px;
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--pine);
+}
+
+.stat-label { font-size: 0.85rem; color: var(--ink-light); }
+
+/* =========================================================
+   SECCIÓN DEL FICHERO DE MASCOTAS
+========================================================= */
+.mascotas-section { padding: 100px 24px 20px; text-align: center; }
+
+.section-title { font-family: var(--display); font-size: 2rem; margin-bottom: 8px; }
+.section-subtitle { color: var(--ink-light); margin-bottom: 30px; }
+
+/* Botones de filtro con forma de "pestaña de carpeta" usando clip-path */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 12px 24px 10px;
+  border: none;
+  background-color: var(--kraft-dark);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 600;
+  cursor: pointer;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0% 100%);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filtro-btn:hover { background-color: var(--pine); color: var(--paper); }
+
+/* El filtro activo se ve del mismo color que el panel de fichas,
+   como si la pestaña estuviera "al frente" */
+.filtro-btn.activo { background-color: var(--paper); color: var(--pine); }
+
+.grid-mascotas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+  background-color: var(--paper);
+  padding: 34px;
+  box-shadow: var(--sombra);
+  text-align: left;
+}
+
+/* =========================================================
+   FICHAS DE CADA MASCOTA
+========================================================= */
+.tarjeta {
+  position: relative;
+  background-color: var(--kraft-light);
+  border: 1px solid var(--kraft-dark);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.tarjeta:hover { transform: translateY(-5px); }
+
+.tarjeta-id {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-light);
+}
+
+.tarjeta-imagen { font-size: 4rem; text-align: center; padding: 30px 0 16px; }
+
+.tarjeta-info { padding: 0 18px 20px; }
+.tarjeta-info h3 { font-family: var(--display); font-size: 1.2rem; margin-bottom: 3px; }
+.tarjeta-raza { color: var(--ink-light); font-size: 0.88rem; margin-bottom: 10px; }
+
+.badges { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+/* Los "badges" están pensados como sellos de tinta: borde punteado,
+   texto en mayúsculas y una leve rotación */
+.badge {
+  border: 2px dashed var(--stamp);
+  color: var(--stamp);
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  transform: rotate(-4deg);
+  display: inline-block;
+}
+
+.tarjeta-desc {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-bottom: 16px;
+  min-height: 62px;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--ink-light);
+  padding: 40px 0;
+}
+
+/* =========================================================
+   SOBRE EL REFUGIO
+========================================================= */
+.nosotros-section {
+  background-color: var(--kraft-light);
+  padding: 70px 24px;
+  margin-top: 50px;
+}
+
+.nosotros-content { max-width: 680px; text-align: center; }
+.nosotros-content p { color: var(--ink-light); margin-top: 12px; }
+
+/* =========================================================
+   MODAL DE ADOPCIÓN
+========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(46, 42, 34, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  z-index: 100;
+}
+
+.modal-overlay.activo { opacity: 1; visibility: visible; }
+
+.modal {
+  position: relative;
+  background-color: var(--paper);
+  max-width: 460px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 34px 30px 30px;
+  transform: translateY(16px);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.activo .modal { transform: translateY(0); }
+
+/* Pequeña "pestaña" arriba del modal, misma idea que los filtros */
+.modal-tab {
+  position: absolute;
+  top: -22px;
+  left: 26px;
+  background-color: var(--pine);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 16px 4px;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0% 100%);
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--ink-light);
+  line-height: 1;
+}
+
+.modal-imagen { font-size: 3.2rem; text-align: center; margin-bottom: 4px; }
+.modal-info { text-align: center; margin-bottom: 22px; }
+.modal-info h2 { font-family: var(--display); margin-bottom: 4px; }
+.modal-info p { color: var(--ink-light); font-size: 0.92rem; }
+
+/* =========================================================
+   FORMULARIO ESTILO "LÍNEA DE PAPEL" (sin cajas, solo subrayado)
+========================================================= */
+.form-adopcion h3 { font-family: var(--display); margin-bottom: 16px; font-size: 1.1rem; }
+
+.campo { margin-bottom: 18px; }
+.campo label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 2px solid var(--kraft-dark);
+  background: transparent;
+  font-family: var(--body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus { border-color: var(--pine); }
+
+.error {
+  display: block;
+  color: var(--stamp);
+  font-size: 0.78rem;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+.mensaje-exito {
+  display: none;
+  text-align: center;
+  margin-top: 16px;
+  background-color: var(--kraft-light);
+  color: var(--pine-dark);
+  padding: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mensaje-exito.visible { display: block; }
+
+/* =========================================================
+   PIE DE PÁGINA
+========================================================= */
+.footer {
+  background-color: var(--pine);
+  color: var(--paper);
+  padding: 50px 24px 20px;
+  margin-top: 60px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 26px;
+}
+
+.footer-content h3, .footer-content h4 { font-family: var(--display); margin-bottom: 8px; }
+.footer-content p { color: #d8d2c2; font-size: 0.9rem; }
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #a9a494;
+  border-top: 1px solid #46604f;
+  padding-top: 16px;
+  font-family: var(--mono);
+}
+
+/* =========================================================
+   RESPONSIVE: TABLETS Y CELULARES
+========================================================= */
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    position: absolute;
+    top: 68px;
+    right: 24px;
+    left: 24px;
+    background-color: var(--pine-dark);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    z-index: 50;
+  }
+
+  .nav-links.activo { max-height: 260px; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links a { display: block; padding: 14px 0; }
+
+  .hero h1 { font-size: 2rem; }
+  .grid-mascotas { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .grid-mascotas { grid-template-columns: 1fr; }
+  .footer-content { flex-direction: column; }
+  .filtro-btn { padding: 10px 16px 8px; font-size: 0.9rem; }
+}

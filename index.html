@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Refugio de animales:fichero de adopción de mascotas. Encuentra perros, gatos y otros animales listos para un nuevo hogar. [Dummy project]">
+  <title>Refugio Esperanza | Fichero de Adopción</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO, NAVEGACIÓN Y HERO ===== -->
+  <header class="header" id="inicio">
+    <nav class="nav container">
+      <a href="#inicio" class="logo">Refugio Esperanza [Dummy project]</a>
+
+      <!-- Botón hamburguesa: solo se ve en pantallas pequeñas (ver styles.css) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#mascotas">Fichero</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero container">
+      <p class="hero-eyebrow">Refugio Esperanza · Fichero de adopción de animales</p> 
+      <h1>Encuentra a tu próximo mejor amigo</h1>
+      <p>Cada ficha pertenece a un animal evaluado por un veterinario y listo para un hogar. Revisa el fichero y elige con quién quieres empezar esta historia.</p>
+      <p><strong>[DISCLAIMER: Esto es un dummy project (proyecto con el único fin de practicar o demostrar lo que sabes hacer.)]</strong></p>
+      <a href="#mascotas" class="btn btn-primary">Ver el fichero completo</a>
+    </div>
+  </header>
+
+  <!-- ===== ESTADÍSTICAS RÁPIDAS ===== -->
+  <section class="stats container">
+    <div class="stat">
+      <span class="stat-number">120+</span>
+      <span class="stat-label">Adopciones exitosas</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">35</span>
+      <span class="stat-label">Fichas activas</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">8</span>
+      <span class="stat-label">Años de labor</span>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===== FICHERO DE MASCOTAS (con filtros) ===== -->
+    <section class="mascotas-section container" id="mascotas">
+      <h2 class="section-title">El fichero de adopción</h2>
+      <p class="section-subtitle">Filtra por tipo de animal para encontrar a tu compañero ideal</p>
+
+      <!-- Botones de filtro: script.js les agrega el evento de clic -->
+      <div class="filtros" id="filtros">
+        <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+        <button class="filtro-btn" data-filtro="perro">Perros</button>
+        <button class="filtro-btn" data-filtro="gato">Gatos</button>
+        <button class="filtro-btn" data-filtro="otro">Otros</button>
+      </div>
+
+      <!-- Aquí script.js inserta dinámicamente una ficha por cada mascota -->
+      <div class="grid-mascotas" id="grid-mascotas"></div>
+    </section>
+
+    <!-- ===== SOBRE EL REFUGIO ===== -->
+    <section class="nosotros-section" id="nosotros">
+      <div class="container nosotros-content">
+        <h2 class="section-title">Sobre el refugio</h2>
+        <p>Rescatamos, cuidamos y llevamos el registro de cada animal hasta encontrarle un hogar responsable. Cada ficha del fichero refleja una evaluación veterinaria real antes de estar lista para adopción.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== MODAL: detalle de la mascota + formulario de solicitud =====
+       Está oculto con CSS (opacity/visibility) y script.js lo muestra
+       cuando alguien hace clic en "Quiero adoptarlo". -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-labelledby="modalNombre" aria-hidden="true">
+      <span class="modal-tab">Solicitud</span>
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">&times;</button>
+
+      <div class="modal-info" id="modalInfo">
+        <!-- script.js llena esta parte con los datos de la mascota elegida -->
+      </div>
+
+      <form class="form-adopcion" id="formAdopcion" novalidate>
+        <h3>Formulario de solicitud</h3>
+
+        <div class="campo">
+          <label for="nombreAdoptante">Nombre completo</label>
+          <input type="text" id="nombreAdoptante" name="nombreAdoptante" placeholder="Escribe tu nombre">
+          <span class="error" id="errorNombre"></span>
+        </div>
+
+        <div class="campo">
+          <label for="correoAdoptante">Correo electrónico</label>
+          <input type="email" id="correoAdoptante" name="correoAdoptante" placeholder="ejemplo@correo.com">
+          <span class="error" id="errorCorreo"></span>
+        </div>
+
+        <div class="campo">
+          <label for="telefonoAdoptante">Teléfono</label>
+          <input type="tel" id="telefonoAdoptante" name="telefonoAdoptante" placeholder="+507 68206321">
+          <span class="error" id="errorTelefono"></span>
+        </div>
+
+        <div class="campo">
+          <label for="mensajeAdoptante">¿Por qué quieres adoptar a esta mascota?</label>
+          <textarea id="mensajeAdoptante" name="mensajeAdoptante" rows="3" placeholder="Cuéntanos un poco..."></textarea>
+        </div>
+
+        
+             <!--simula el envío (no se conecta a ningún servidor real) -->
+        <button type="submit" class="btn btn-primary btn-full">Enviar solicitud</button>
+        <p class="mensaje-exito" id="mensajeExito"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="footer" id="contacto">
+    <div class="container footer-content">
+      <div>
+        <h3>Refugio Esperanza</h3>
+        <p>Un hogar para cada ficha del refugio.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>refugioesperanza@correo.com</p>
+        <p>+507 000-0000</p>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="anio"></span> Refugio Esperanza.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
